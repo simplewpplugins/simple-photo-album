@@ -1,29 +1,946 @@
-# Copyright (C) 2022 Simple Photo Album
-# This file is distributed under the same license as the Simple Photo Album plugin.
+# Copyright (C) 2026 Simple Plugins
+# This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Simple Photo Album 1.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/plugins/simple-photo-album\n"
+"Project-Id-Version: Simple Photo Album – Albums Grid & Filterable Photo Gallery 1.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/simple-photo-album\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-08-15T16:58:51+00:00\n"
+"POT-Creation-Date: 2026-11-23T05:34:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.6.0\n"
+"X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: simple-photo-album\n"
 
 #. Plugin Name of the plugin
-#. Author of the plugin
-msgid "Simple Photo Album"
+#: simple-photo-album.php
+msgid "Simple Photo Album – Albums Grid & Filterable Photo Gallery"
 msgstr ""
 
 #. Plugin URI of the plugin
-#. Author URI of the plugin
+#: simple-photo-album.php
 msgid "https://wordpress.org/plugins/simple-photo-album"
 msgstr ""
 
 #. Description of the plugin
-msgid "Creates a simple photo album system with minimal settings as the name suggests, it\'s simple."
+#: simple-photo-album.php
+msgid "Photo albums with an albums grid, a filterable portfolio gallery, masonry layout, Load More and a lightbox. Styled in the Customizer."
+msgstr ""
+
+#. Author of the plugin
+#: simple-photo-album.php
+msgid "Simple Plugins"
+msgstr ""
+
+#. Author URI of the plugin
+#: simple-photo-album.php
+msgid "https://aswin.com.np"
+msgstr ""
+
+#: includes/admin/class-admin.php:57
+msgctxt "Post Type General Name"
+msgid "Albums"
+msgstr ""
+
+#: includes/admin/class-admin.php:58
+msgctxt "Post Type Singular Name"
+msgid "Album"
+msgstr ""
+
+#: includes/admin/class-admin.php:59
+msgid "Photo Albums"
+msgstr ""
+
+#: includes/admin/class-admin.php:60
+#: includes/admin/class-admin.php:96
+#: includes/admin/class-customizer.php:257
+msgid "Albums"
+msgstr ""
+
+#: includes/admin/class-admin.php:61
+msgid "Album Archives"
+msgstr ""
+
+#: includes/admin/class-admin.php:62
+msgid "Album Attributes"
+msgstr ""
+
+#: includes/admin/class-admin.php:63
+msgid "Parent Album:"
+msgstr ""
+
+#: includes/admin/class-admin.php:64
+msgid "All Albums"
+msgstr ""
+
+#: includes/admin/class-admin.php:65
+#: includes/admin/class-admin.php:66
+msgid "Add Album"
+msgstr ""
+
+#: includes/admin/class-admin.php:67
+msgid "New Album"
+msgstr ""
+
+#: includes/admin/class-admin.php:68
+msgid "Edit Album"
+msgstr ""
+
+#: includes/admin/class-admin.php:69
+msgid "Update Album"
+msgstr ""
+
+#: includes/admin/class-admin.php:70
+#: includes/admin/class-admin.php:71
+msgid "View Album"
+msgstr ""
+
+#: includes/admin/class-admin.php:72
+msgid "Search Album"
+msgstr ""
+
+#: includes/admin/class-admin.php:73
+msgid "Not found"
+msgstr ""
+
+#: includes/admin/class-admin.php:74
+msgid "Not found in Trash"
+msgstr ""
+
+#: includes/admin/class-admin.php:75
+msgid "Album Cover Photo"
+msgstr ""
+
+#: includes/admin/class-admin.php:76
+#: templates/admin/metabox/album-cover.php:32
+msgid "Set Album Cover Photo"
+msgstr ""
+
+#: includes/admin/class-admin.php:77
+msgid "Remove Album Cover Image"
+msgstr ""
+
+#: includes/admin/class-admin.php:78
+msgid "Use as Album Cover Image"
+msgstr ""
+
+#: includes/admin/class-admin.php:79
+msgid "Insert into Album"
+msgstr ""
+
+#: includes/admin/class-admin.php:80
+msgid "Uploaded to this item"
+msgstr ""
+
+#: includes/admin/class-admin.php:81
+msgid "Albums list"
+msgstr ""
+
+#: includes/admin/class-admin.php:82
+msgid "Albums list navigation"
+msgstr ""
+
+#: includes/admin/class-admin.php:83
+msgid "Filter Albums list"
+msgstr ""
+
+#: includes/admin/class-admin.php:97
+msgid "Album post type for simple photo album."
+msgstr ""
+
+#: includes/admin/class-admin.php:133
+msgctxt "taxonomy general name"
+msgid "Album Categories"
+msgstr ""
+
+#: includes/admin/class-admin.php:134
+msgctxt "taxonomy singular name"
+msgid "Album Category"
+msgstr ""
+
+#: includes/admin/class-admin.php:135
+msgid "Categories"
+msgstr ""
+
+#: includes/admin/class-admin.php:136
+msgid "All Categories"
+msgstr ""
+
+#: includes/admin/class-admin.php:137
+msgid "Edit Category"
+msgstr ""
+
+#: includes/admin/class-admin.php:138
+msgid "Add New Category"
+msgstr ""
+
+#: includes/admin/class-admin.php:139
+msgid "New Category Name"
+msgstr ""
+
+#: includes/admin/class-admin.php:140
+msgid "Search Categories"
+msgstr ""
+
+#: includes/admin/class-admin.php:141
+msgid "No categories found."
+msgstr ""
+
+#: includes/admin/class-admin.php:170
+#: includes/class-enqueue.php:162
+#: templates/admin/metabox/gallery.php:58
+msgid "Cover"
+msgstr ""
+
+#: includes/admin/class-admin.php:171
+msgid "Album Title"
+msgstr ""
+
+#: includes/admin/class-admin.php:172
+#: includes/admin/class-admin.php:255
+msgid "Photos"
+msgstr ""
+
+#: includes/admin/class-admin.php:173
+#: templates/admin/metabox/shortcode.php:17
+msgid "Shortcode"
+msgstr ""
+
+#: includes/admin/class-admin.php:215
+msgid "Copy shortcode"
+msgstr ""
+
+#: includes/admin/class-admin.php:232
+msgid "View album"
+msgstr ""
+
+#: includes/admin/class-admin.php:236
+#: includes/admin/class-admin.php:237
+msgid "Album updated."
+msgstr ""
+
+#: includes/admin/class-admin.php:238
+msgid "Album published."
+msgstr ""
+
+#: includes/admin/class-admin.php:239
+msgid "Album saved."
+msgstr ""
+
+#: includes/admin/class-admin.php:240
+msgid "Album submitted."
+msgstr ""
+
+#: includes/admin/class-admin.php:241
+msgid "Album scheduled."
+msgstr ""
+
+#: includes/admin/class-admin.php:242
+msgid "Album draft updated."
+msgstr ""
+
+#: includes/admin/class-admin.php:253
+msgid "Album Cover"
+msgstr ""
+
+#: includes/admin/class-admin.php:257
+msgid "Display this album"
+msgstr ""
+
+#: includes/admin/class-admin.php:261
+msgid "Album Description (optional)"
+msgstr ""
+
+#: includes/admin/class-admin.php:313
+msgid "Album description"
+msgstr ""
+
+#: includes/admin/class-admin.php:315
+msgid "Shown above the photos on the album page."
+msgstr ""
+
+#: includes/admin/class-customizer.php:247
+msgid "Simple Photo Album"
+msgstr ""
+
+#: includes/admin/class-customizer.php:248
+msgid "Customize photo album settings"
+msgstr ""
+
+#: includes/admin/class-customizer.php:259
+msgid "These settings will be used when displaying all albums using <code>[simple_photo_album]</code> shortcode."
+msgstr ""
+
+#: includes/admin/class-customizer.php:266
+msgid "Album Photos"
+msgstr ""
+
+#: includes/admin/class-customizer.php:268
+msgid "These settings will be used when displaying individual albums."
+msgstr ""
+
+#: includes/admin/class-customizer.php:275
+#: includes/admin/class-customizer.php:398
+msgid "Lightbox"
+msgstr ""
+
+#: includes/admin/class-customizer.php:277
+msgid "The built-in lightbox blocks other lightbox scripts on album photos, so only one viewer opens."
+msgstr ""
+
+#: includes/admin/class-customizer.php:284
+msgid "Advanced"
+msgstr ""
+
+#: includes/admin/class-customizer.php:286
+msgid "Sizes for image thumbnail generation. <strong>Regeneration of thumbnail is required once you change these settings.</strong> <em style=\"color:red;\">If you are not sure what it is, leave it as default.</em>"
+msgstr ""
+
+#: includes/admin/class-customizer.php:295
+msgid "Style"
+msgstr ""
+
+#: includes/admin/class-customizer.php:297
+msgid "Modern"
+msgstr ""
+
+#: includes/admin/class-customizer.php:298
+msgid "Classic (version 1.2)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:300
+msgid "Applies to album cards and photos."
+msgstr ""
+
+#: includes/admin/class-customizer.php:307
+#: includes/class-action.php:256
+msgid "Album title"
+msgstr ""
+
+#: includes/admin/class-customizer.php:309
+msgid "On the cover (always visible)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:310
+msgid "Below the cover"
+msgstr ""
+
+#: includes/admin/class-customizer.php:311
+msgid "Show on hover"
+msgstr ""
+
+#: includes/admin/class-customizer.php:313
+msgid "Modern style only. On touch screens \"Show on hover\" is always visible."
+msgstr ""
+
+#: includes/admin/class-customizer.php:320
+msgid "Hover effect"
+msgstr ""
+
+#: includes/admin/class-customizer.php:322
+msgid "Zoom"
+msgstr ""
+
+#: includes/admin/class-customizer.php:323
+msgid "Grayscale"
+msgstr ""
+
+#: includes/admin/class-customizer.php:324
+msgid "None"
+msgstr ""
+
+#: includes/admin/class-customizer.php:326
+#: includes/admin/class-customizer.php:331
+msgid "Modern style only."
+msgstr ""
+
+#: includes/admin/class-customizer.php:329
+msgid "Show number of photos"
+msgstr ""
+
+#: includes/admin/class-customizer.php:331
+msgid "Corner radius (px)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:333
+msgid "No. of album columns (Desktop)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:333
+#: includes/admin/class-customizer.php:388
+msgid "Desktop/Laptop"
+msgstr ""
+
+#: includes/admin/class-customizer.php:334
+msgid "No. of album columns (Tablet)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:334
+msgid "Tablet/Ipad"
+msgstr ""
+
+#: includes/admin/class-customizer.php:335
+msgid "No. of album columns (Mobile)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:335
+#: includes/admin/class-customizer.php:390
+msgid "Mobile"
+msgstr ""
+
+#: includes/admin/class-customizer.php:336
+#: includes/admin/class-customizer.php:391
+msgid "Space between columns and rows (px)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:336
+msgid "Gap between 2 album blocks in (px)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:350
+msgid "Albums page"
+msgstr ""
+
+#: includes/admin/class-customizer.php:354
+msgid "The page that contains [simple_photo_album]. Adds an \"All albums\" link on each album page."
+msgstr ""
+
+#: includes/admin/class-customizer.php:363
+msgid "Photo order"
+msgstr ""
+
+#: includes/admin/class-customizer.php:365
+msgid "As arranged in the album editor (drag & drop)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:366
+msgid "Upload order (version 1.2 behaviour)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:374
+msgid "Photo layout"
+msgstr ""
+
+#: includes/admin/class-customizer.php:376
+#: assets/js/simple-photo-album-block.js:176
+msgid "Grid (equal size, cropped)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:377
+msgid "Masonry (natural shape, staggered columns)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:379
+msgid "For album photos and the portfolio view. Can be changed per gallery with layout=\"\"."
+msgstr ""
+
+#: includes/admin/class-customizer.php:382
+msgid "Photos per page in an album"
+msgstr ""
+
+#: includes/admin/class-customizer.php:382
+msgid "Albums with more photos get a \"Load more\" button. 0 shows all photos at once."
+msgstr ""
+
+#: includes/admin/class-customizer.php:384
+msgid "Photos per page in the portfolio view"
+msgstr ""
+
+#: includes/admin/class-customizer.php:384
+msgid "For [simple_photo_album view=\"photos\"]. 0 shows all photos at once (not recommended for many photos)."
+msgstr ""
+
+#: includes/admin/class-customizer.php:386
+msgid "Add the cover photo to the album"
+msgstr ""
+
+#: includes/admin/class-customizer.php:386
+msgid "When the cover is not one of the album's photos, show it as the last photo (version 1.2 behaviour)."
+msgstr ""
+
+#: includes/admin/class-customizer.php:388
+msgid "No. of photo columns (Desktop)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:389
+msgid "No. of photo columns (Tablet)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:389
+msgid "Tablet"
+msgstr ""
+
+#: includes/admin/class-customizer.php:390
+msgid "No. of photo columns (Mobile)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:391
+msgid "Gap between 2 photos in (px)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:400
+msgid "Built-in lightbox (recommended)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:401
+msgid "None: link to the image file / let my theme handle it"
+msgstr ""
+
+#: includes/admin/class-customizer.php:405
+msgid "Show thumbnail strip"
+msgstr ""
+
+#: includes/admin/class-customizer.php:406
+msgid "Show captions"
+msgstr ""
+
+#: includes/admin/class-customizer.php:406
+msgid "Uses the image caption from the Media Library."
+msgstr ""
+
+#: includes/admin/class-customizer.php:407
+msgid "Show slideshow button"
+msgstr ""
+
+#: includes/admin/class-customizer.php:408
+msgid "Show download button"
+msgstr ""
+
+#: includes/admin/class-customizer.php:409
+msgid "Discourage saving images"
+msgstr ""
+
+#: includes/admin/class-customizer.php:409
+msgid "Disables right-click and dragging on photos. This only deters casual copying."
+msgstr ""
+
+#: includes/admin/class-customizer.php:412
+msgid "Cover image width"
+msgstr ""
+
+#: includes/admin/class-customizer.php:412
+#: includes/admin/class-customizer.php:413
+msgid "Displayed in album block. (Size in px)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:413
+msgid "Cover image height"
+msgstr ""
+
+#: includes/admin/class-customizer.php:414
+msgid "Album photo width"
+msgstr ""
+
+#: includes/admin/class-customizer.php:414
+#: includes/admin/class-customizer.php:415
+msgid "Displayed in individual album view. (Size in px)"
+msgstr ""
+
+#: includes/admin/class-customizer.php:415
+msgid "Album photo height"
+msgstr ""
+
+#. translators: %d: album ID
+#: includes/class-block.php:236
+msgid "(no title) #%d"
+msgstr ""
+
+#: includes/class-enqueue.php:85
+msgid "Image viewer"
+msgstr ""
+
+#: includes/class-enqueue.php:86
+msgid "Close (Esc)"
+msgstr ""
+
+#: includes/class-enqueue.php:87
+msgid "Previous image"
+msgstr ""
+
+#: includes/class-enqueue.php:88
+msgid "Next image"
+msgstr ""
+
+#: includes/class-enqueue.php:89
+msgid "Zoom in"
+msgstr ""
+
+#: includes/class-enqueue.php:90
+msgid "Zoom out"
+msgstr ""
+
+#: includes/class-enqueue.php:91
+msgid "Start slideshow"
+msgstr ""
+
+#: includes/class-enqueue.php:92
+msgid "Pause slideshow"
+msgstr ""
+
+#: includes/class-enqueue.php:93
+msgid "Toggle fullscreen"
+msgstr ""
+
+#: includes/class-enqueue.php:94
+msgid "Download image"
+msgstr ""
+
+#. translators: 1: current image number, 2: total images
+#: includes/class-enqueue.php:96
+msgid "%1$s / %2$s"
+msgstr ""
+
+#: includes/class-enqueue.php:97
+msgid "This image could not be loaded."
+msgstr ""
+
+#: includes/class-enqueue.php:98
+msgid "Thumbnails"
+msgstr ""
+
+#. translators: %s: number of albums shown by the category filter (one).
+#: includes/class-enqueue.php:100
+msgid "%s album"
+msgstr ""
+
+#. translators: %s: number of albums shown by the category filter (several).
+#: includes/class-enqueue.php:102
+msgid "%s albums"
+msgstr ""
+
+#. translators: %s: number of photos shown by the filter (one).
+#. translators: %s: number of photos
+#: includes/class-enqueue.php:104
+#: includes/class-enqueue.php:168
+#: templates/admin/metabox/gallery.php:23
+#: templates/albums.php:51
+msgid "%s photo"
+msgid_plural "%s photos"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of photos shown by the filter (several).
+#. translators: %s: number of photos
+#: includes/class-enqueue.php:106
+#: includes/class-enqueue.php:170
+msgid "%s photos"
+msgstr ""
+
+#: includes/class-enqueue.php:107
+msgid "Loading…"
+msgstr ""
+
+#: includes/class-enqueue.php:108
+msgid "Couldn’t load more photos. Try again."
+msgstr ""
+
+#: includes/class-enqueue.php:159
+msgid "Remove all photos from this album? (The images stay in your Media Library.)"
+msgstr ""
+
+#: includes/class-enqueue.php:160
+msgid "Copied!"
+msgstr ""
+
+#: includes/class-enqueue.php:161
+#: templates/admin/metabox/gallery.php:60
+msgid "Set as cover"
+msgstr ""
+
+#: includes/class-enqueue.php:163
+#: templates/admin/metabox/album-cover.php:33
+#: templates/admin/metabox/gallery.php:62
+msgid "Remove"
+msgstr ""
+
+#: includes/class-enqueue.php:164
+#: templates/admin/metabox/gallery.php:61
+msgid "Edit details"
+msgstr ""
+
+#: includes/class-enqueue.php:166
+msgid "Some selected images were already in the album and were skipped."
+msgstr ""
+
+#: includes/class-shortcode.php:996
+#: templates/invalid-album.php:13
+msgid "Invalid album."
+msgstr ""
+
+#: templates/admin/metabox/album-cover.php:21
+#: templates/admin/metabox/album-cover.php:32
+msgid "Select Album Cover Photo"
+msgstr ""
+
+#: templates/admin/metabox/album-cover.php:21
+#: templates/admin/metabox/album-cover.php:32
+msgid "Use as cover"
+msgstr ""
+
+#: templates/admin/metabox/album-cover.php:27
+msgid "Set album cover"
+msgstr ""
+
+#: templates/admin/metabox/album-cover.php:32
+msgid "Change Album Cover Photo"
+msgstr ""
+
+#: templates/admin/metabox/album-cover.php:36
+msgid "Optional. If no cover is set, the first photo of the album is used."
+msgstr ""
+
+#: templates/admin/metabox/gallery.php:20
+#: templates/admin/metabox/gallery.php:73
+msgid "Add image(s) to gallery"
+msgstr ""
+
+#: templates/admin/metabox/gallery.php:20
+#: templates/admin/metabox/gallery.php:73
+msgid "Add image(s)"
+msgstr ""
+
+#: templates/admin/metabox/gallery.php:21
+#: templates/admin/metabox/gallery.php:73
+msgid "Add Photos"
+msgstr ""
+
+#: templates/admin/metabox/gallery.php:25
+msgid "Remove all"
+msgstr ""
+
+#. translators: %s: link to customizer
+#: templates/admin/metabox/gallery.php:33
+msgid "Photos are currently shown in upload order (as in version 1.2), so drag & drop does not change the front end. %s"
+msgstr ""
+
+#: templates/admin/metabox/gallery.php:34
+msgid "Use the order arranged here"
+msgstr ""
+
+#: templates/admin/metabox/gallery.php:54
+msgid "This image was deleted from the Media Library."
+msgstr ""
+
+#: templates/admin/metabox/gallery.php:61
+msgid "Edit details (alt text, caption)"
+msgstr ""
+
+#: templates/admin/metabox/gallery.php:72
+msgid "No photos yet."
+msgstr ""
+
+#: templates/admin/metabox/gallery.php:76
+msgid "Drag photos to reorder. Captions and alt text come from the Media Library (use the pencil icon)."
+msgstr ""
+
+#: templates/admin/metabox/shortcode.php:15
+msgid "Paste this shortcode into any page or post, or use the \"Photo Album\" block."
+msgstr ""
+
+#: templates/admin/metabox/shortcode.php:18
+msgid "Copy"
+msgstr ""
+
+#: templates/admin/metabox/shortcode.php:21
+msgid "More options"
+msgstr ""
+
+#: templates/admin/metabox/shortcode.php:22
+msgid "columns on desktop"
+msgstr ""
+
+#: templates/admin/metabox/shortcode.php:23
+msgid "show only the first photos"
+msgstr ""
+
+#: templates/admin/metabox/shortcode.php:24
+msgid "space between photos (px)"
+msgstr ""
+
+#: templates/admin/metabox/shortcode.php:25
+msgid "open images directly / use your theme's lightbox"
+msgstr ""
+
+#: templates/album-filter.php:30
+msgid "Filter photos"
+msgstr ""
+
+#: templates/album-filter.php:30
+msgid "Filter albums by category"
+msgstr ""
+
+#: templates/album-filter.php:32
+msgid "All"
+msgstr ""
+
+#: templates/album-filter.php:43
+msgid "There are no photos to show here."
+msgstr ""
+
+#: templates/album-filter.php:43
+msgid "There are no albums in this category."
+msgstr ""
+
+#: templates/album-header.php:28
+msgid "All albums"
+msgstr ""
+
+#: templates/empty-album.php:13
+msgid "This album is empty."
+msgstr ""
+
+#: templates/load-more.php:22
+msgid "Load more photos"
+msgstr ""
+
+#. translators: 1: number of photos shown, 2: total number of photos
+#: templates/load-more.php:27
+msgid "Showing %1$s of %2$s photos"
+msgstr ""
+
+#: templates/no-album.php:13
+msgid "There are no albums to display."
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:14
+msgid "All albums (grid)"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:70
+#: assets/js/simple-photo-album-block.js:77
+msgid "Show"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:71
+msgid "Type to search your albums."
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:98
+msgid "Photo Album"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:99
+msgid "Show one album, or a grid of all your albums."
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:102
+msgid "gallery"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:102
+msgid "photos"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:102
+msgid "album"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:124
+msgid "All categories"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:134
+msgid "Display"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:137
+msgid "Albums grid (one card per album)"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:138
+msgid "All photos (portfolio)"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:144
+msgid "Category"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:151
+msgid "Order albums by"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:154
+msgid "Newest first"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:155
+msgid "Oldest first"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:156
+msgid "Title A to Z"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:157
+msgid "Title Z to A"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:158
+msgid "Custom (album \"Order\" field)"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:159
+msgid "Random"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:165
+msgid "Show album filter"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:165
+msgid "Show category filter"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:166
+msgid "Buttons above the photos that show one album at a time."
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:166
+msgid "Buttons above the grid that filter albums by category."
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:172
+msgid "Layout"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:175
+msgid "Default (Customizer setting)"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:177
+msgid "Masonry (natural shape)"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:183
+msgid "Photos per page (\"Load more\")"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:184
+msgid "-1 uses the Customizer setting, 0 shows all photos."
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:191
+msgid "Columns (0 = use Customizer setting)"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:198
+msgid "Max photos (0 = all)"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:198
+msgid "Max albums (0 = all)"
+msgstr ""
+
+#: assets/js/simple-photo-album-block.js:215
+msgid "Album settings"
+msgstr ""
+
+#: includes/class-action.php
+msgid "Single Album"
+msgstr ""
+
+#: includes/class-action.php
+msgid "Displays a single photo album."
 msgstr ""

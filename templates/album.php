@@ -1,26 +1,53 @@
-<div class="simpa-gallery-container">
+<?php
+/**
+ * Single album photo grid. Override by copying to yourtheme/simple-photo-album/album.php
+ *
+ * @var int    $id          album ID
+ * @var int[]  $photos      attachment IDs
+ * @var string $classes     (1.3.0) container classes
+ * @var string $style       (1.3.0) inline CSS variable overrides
+ * @var bool   $lightbox    (1.3.0) whether the built-in lightbox handles clicks
+ * @var string $group       (1.3.0) lightbox group (unique per instance)
+ * @var string $image_size  (1.3.0) thumbnail size: 'simpa_gallery_photo' (grid) or an uncropped size (masonry)
+ * @var string $sizes       (1.3.0) "sizes" attribute for responsive images, or empty
+ * @var bool   $batch       (1.3.0) wrap photos in .simpa-batch (masonry, so "Load More" doesn't reshuffle them)
+ *
+ * Each photo is rendered by photo-item.php, which "Load More" also uses.
+ *
+ * @package simpa
+ */
+
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- variables are local to Simple_Photo_Album::get_template_part().
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$classes    = isset( $classes ) ? $classes : 'simpa-gallery-container';
+$style      = isset( $style ) ? $style : '';
+$lightbox   = isset( $lightbox ) ? $lightbox : true;
+$group      = isset( $group ) ? $group : 'album-' . $id;
+$image_size = isset( $image_size ) ? $image_size : 'simpa_gallery_photo';
+$sizes      = isset( $sizes ) ? $sizes : '';
+$batch      = ! empty( $batch );
+?>
+<div class="<?php echo esc_attr( $classes ); ?>"<?php echo $style ? ' style="' . esc_attr( $style ) . '"' : ''; ?>>
 	<?php
-	for( $i=0;$i < count( $photos ); $i++): 
-		 $image_id = absint( $photos[ $i ] );
-		 $alt = get_post_meta($image_id, '_wp_attachment_image_alt', true);
-		 $caption = wp_get_attachment_caption( $image_id );
-		 $title = get_the_title( $image_id );
-		$thumbnail = wp_get_attachment_image_src( $image_id,'simpa_gallery_photo' );
-
-		$full_image = wp_get_attachment_image_src( $image_id,'full' );
-		$medium_image = wp_get_attachment_image_src( $image_id,'medium' );
-		$large_image = wp_get_attachment_image_src( $image_id,'large' );
-
-		$srcset = $full_image[0].' 1600w, '.$large_image[0].' 1200w, '.$medium_image[0].' 640w';
-
-		$group = 'album-'.get_post_field( 'post_name', $id );
+	$item_args = array(
+		'album_id'   => $id,
+		'keys'       => array(),
+		'lightbox'   => $lightbox,
+		'group'      => $group,
+		'image_size' => $image_size,
+		'sizes'      => $sizes,
+	);
+	if ( $batch ) {
+		echo '<div class="simpa-batch">';
+	}
+	foreach ( $photos as $image_id ) {
+		simple_photo_album()->get_template_part( 'photo-item', array_merge( $item_args, array( 'image_id' => $image_id ) ) );
+	}
+	if ( $batch ) {
+		echo '</div>';
+	}
 	?>
-	<div class="item">
-		<a data-srcset="<?php echo esc_attr( $srcset); ?>" href="<?php echo esc_url( $full_image[0] ); ?>" class="desc" data-fancybox="<?php echo esc_attr( $group ); ?>" data-title="<?php echo esc_attr( $title ); ?>" data-caption="<?php echo esc_attr( $caption ); ?>">
-		    <img src="<?php echo esc_url( $thumbnail[0] ); ?>" title="<?php echo esc_attr( $title ); ?>" alt="<?php echo esc_attr( $alt ); ?>"/>
-		    <div class="simpa-hover-overlay"><span>+</span></div>
-		</a>
-	</div>
-	<?php endfor; ?>
 </div>
-

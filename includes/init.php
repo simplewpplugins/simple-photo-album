@@ -1,245 +1,279 @@
-<?php 
-if ( ! defined( 'ABSPATH' ) ) exit;
+<?php
+/**
+ * Plugin bootstrap: main class, autoloader and simple_photo_album() accessor.
+ *
+ * File name and layout kept from 1.2.x for backward compatibility.
+ *
+ * @package simpa
+ */
 
-if( ! class_exists('Simple_Photo_Album')){
+// phpcs:disable Universal.Files.SeparateFunctionsFromOO.Mixed -- kept from 1.2.x; splitting would change the public bootstrap.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-    class Simple_Photo_Album {
-
-        static protected $instance = null;
-
-        public $classes = [];
-
-	/**
-	* Autoload classes handler
-	*
-	* @since 1.0
-	*
-	* @param $class
-	*/
-
-        public static function autoload( $class_name ){
-
-            $class_name = str_replace( 'simpa','includes', $class_name );
-            $class_name = str_replace( '\\','/', $class_name );
-            $array = explode( '/', strtolower( $class_name ) );
-            $class_file_name = 'class-'. end( $array ).'.php';
-            $array[ count( $array ) - 1 ] = strtolower($class_file_name);
-            $class_name = implode('/',$array);
-
-            if( file_exists( SIMPLE_PHOTO_ALBUM_PATH.$class_name ) ){
-                require SIMPLE_PHOTO_ALBUM_PATH.$class_name;
-            }
-
-        }
-
+if ( ! class_exists( 'Simple_Photo_Album' ) ) {
 
 	/**
-	 * Main Simple_Photo_Album Instance
-	 *
-	 * Ensures only one instance of Simple_Photo_Album is loaded or can be loaded.
-	 *
-	* @since 1.1
-	* @static
-	* @see simple_photo_album()
-	* @return Simple_Photo_Album - Main instance
-	*/
+	 * Main plugin class.
+	 */
+	class Simple_Photo_Album {
+
+		/**
+		 * Main instance.
+		 *
+		 * @var Simple_Photo_Album|null
+		 */
+		protected static $instance = null;
+
+		/**
+		 * Component instances, keyed by name.
+		 *
+		 * @var array
+		 */
+		public $classes = array();
+
+		/**
+		 * Resolved template file paths, keyed by template name.
+		 *
+		 * @var array
+		 */
+		protected $template_paths = array();
+
+		/**
+		 * Autoload plugin classes (simpa\Foo => includes/class-foo.php).
+		 *
+		 * @param string $class_name Fully qualified class name.
+		 */
+		public static function autoload( $class_name ) {
+
+			$class_name                   = str_replace( 'simpa', 'includes', $class_name );
+			$class_name                   = str_replace( '\\', '/', $class_name );
+			$array                        = explode( '/', strtolower( $class_name ) );
+			$class_file_name              = 'class-' . end( $array ) . '.php';
+			$array[ count( $array ) - 1 ] = strtolower( $class_file_name );
+			$class_name                   = implode( '/', $array );
+
+			if ( file_exists( SIMPLE_PHOTO_ALBUM_PATH . $class_name ) ) {
+				require SIMPLE_PHOTO_ALBUM_PATH . $class_name;
+			}
+		}
+
+		/**
+		 * Main instance (singleton).
+		 *
+		 * @return Simple_Photo_Album
+		 */
+		public static function instance() {
+
+			if ( is_null( self::$instance ) ) {
+				self::$instance = new self();
+			}
+
+			return self::$instance;
+		}
+
+		/**
+		 * Constructor. Registers hooks.
+		 */
+		public function __construct() {
+			$this->includes();
+		}
+
+		/**
+		 * Instantiate the plugin components.
+		 */
+		public function includes() {
+
+			$this->enqueue();
+			$this->shortcode();
+			$this->action();
+			$this->helper();
+			$this->admin();
+			$this->customizer();
+			$this->block();
+		}
+
+		/**
+		 * Get the Enqueue component.
+		 *
+		 * @return simpa\Enqueue
+		 */
+		public function enqueue() {
+
+			if ( empty( $this->classes['enqueue'] ) ) {
+
+				$this->classes['enqueue'] = new simpa\Enqueue();
+
+			}
+
+			return $this->classes['enqueue'];
+		}
+
+		/**
+		 * Get the Shortcode component.
+		 *
+		 * @return simpa\Shortcode
+		 */
+		public function shortcode() {
 
-        public static function instance(){
+			if ( empty( $this->classes['shortcode'] ) ) {
 
-            if( is_null( self::$instance ) ){
-                self::$instance = new self();
-            }
+				$this->classes['shortcode'] = new simpa\Shortcode();
+			}
 
-            return self::$instance;
+			return $this->classes['shortcode'];
+		}
 
-        }
+		/**
+		 * Get the Action component.
+		 *
+		 * @return simpa\Action
+		 */
+		public function action() {
 
+			if ( empty( $this->classes['action'] ) ) {
 
-	/**
-	* Simple_Photo_Album Constructor
-	* Calls includes methods
-	* @return void
-	*/
+				$this->classes['action'] = new simpa\Action();
 
-        function __construct(){
-            $this->includes();
-        }
+			}
 
+			return $this->classes['action'];
+		}
 
+		/**
+		 * Get the Helper component.
+		 *
+		 * @return simpa\Helper
+		 */
+		public function helper() {
 
-	/**
-	* Include required core files.
-	* @return void
-	*/
-        function includes(){
+			if ( empty( $this->classes['helper'] ) ) {
 
-            $this->enqueue();
-            $this->shortcode();
-            $this->action();
-	        $this->helper();
-            $this->admin();
-            $this->customizer();
+				$this->classes['helper'] = new simpa\Helper();
 
-        }
+			}
 
+			return $this->classes['helper'];
+		}
 
-	/*
-		* @return simpa\Enqueue()
-	*/
+		/**
+		 * Get the Admin component.
+		 *
+		 * @return simpa\admin\Admin
+		 */
+		public function admin() {
 
+			if ( empty( $this->classes['admin'] ) ) {
 
-        function enqueue(){
+				$this->classes['admin'] = new simpa\admin\Admin();
 
-            if( empty($this->classes['enqueue'])){
+			}
 
-                $this->classes['enqueue'] = new simpa\Enqueue();
+			return $this->classes['admin'];
+		}
 
-            }
+		/**
+		 * Get the Block component.
+		 *
+		 * @return simpa\Block
+		 */
+		public function block() {
 
-            return $this->classes['enqueue'];
-        }
+			if ( empty( $this->classes['block'] ) ) {
 
+				$this->classes['block'] = new simpa\Block();
 
-	/*
-		* @return simpa\Shortcode()
-	*/
+			}
 
+			return $this->classes['block'];
+		}
 
-        function shortcode(){
+		/**
+		 * Get the Customizer component.
+		 *
+		 * @return simpa\admin\Customizer
+		 */
+		public function customizer() {
 
-            if( empty($this->classes['shortcode'])){
+			if ( empty( $this->classes['customizer'] ) ) {
 
-                $this->classes['shortcode'] = new simpa\Shortcode();
-            }
+				$this->classes['customizer'] = new simpa\admin\Customizer();
 
-            return $this->classes['shortcode'];
-        }
+			}
 
+			return $this->classes['customizer'];
+		}
 
+		/**
+		 * Include a template. Looks in the child theme, then the parent theme (yourtheme/simple-photo-album/{$template}.php), then the plugin.
+		 *
+		 * @param string $template Template name, e.g. 'album' or 'admin/metabox/gallery'.
+		 * @param array  $args     Variables made available to the template.
+		 */
+		public function get_template_part( $template, $args = array() ) {
 
-	/*
-		* @return simpa\Action()
-	*/
+			if ( ! empty( $args ) ) {
+				/*
+				 * Templates (including theme overrides made for 1.2.x) expect plain
+				 * variables like $data, $photos and $id. EXTR_SKIP prevents args from
+				 * overwriting $template / $path.
+				 */
+				extract( $args, EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract.extract_extract
+			}
 
+			/* Resolved once per template and request (photo-item.php runs once per photo). */
+			if ( isset( $this->template_paths[ $template ] ) ) {
+				$path = $this->template_paths[ $template ];
+			} else {
+				$path = trailingslashit( get_stylesheet_directory() ) . 'simple-photo-album/' . $template . '.php';
 
-	function action(){
+				/* 1.3.0: also look in the parent theme */
+				if ( ! file_exists( $path ) ) {
+					$path = trailingslashit( get_template_directory() ) . 'simple-photo-album/' . $template . '.php';
+				}
 
-            if( empty($this->classes['action'])){
+				if ( ! file_exists( $path ) ) {
+					$path = SIMPLE_PHOTO_ALBUM_PATH . 'templates/' . $template . '.php';
+				}
 
-                $this->classes['action'] = new simpa\Action();
+				$this->template_paths[ $template ] = $path;
+			}
 
-            }
+			$path = apply_filters( 'simple_photo_album_template', $path, $template );
 
-            return $this->classes['action'];
-        }
-
-
-
-	/*
-		* @return simpa\Helper()
-	*/
-
-	function helper(){
-
-            if( empty($this->classes['helper'])){
-
-                $this->classes['helper'] = new simpa\Helper();
-
-            }
-
-            return $this->classes['helper'];
-        }
-
-
-    /*
-        * @return simpa\admin\Admin()
-    */
-
-
-        function admin(){
-
-            if( empty($this->classes['admin'])){
-
-                $this->classes['admin'] = new simpa\admin\Admin();
-
-            }
-
-            return $this->classes['admin'];
-        }
-
-    /*
-        * @return simpa\admin\Customizer()
-    */
-
-
-        function customizer(){
-
-            if( empty($this->classes['customizer'])){
-
-                $this->classes['customizer'] = new simpa\admin\Customizer();
-
-            }
-
-            return $this->classes['customizer'];
-        }
-
-	
-	/*
-	 * include template file
-         * @param $template (file name) eg: get_template_part ( 'admin/metabox',['post_id' => $post_id ])
-         * @param $args (array) eg: ['id' => $id ]
-	*/
-
-
-        function get_template_part( $template , $args = [] ){
-
-
-            if( ! empty( $args ) ){
-
-                extract( $args );
-            }
-
-            $path = trailingslashit( get_stylesheet_directory() ).'simple-photo-album/'.$template.'.php';
-
-            if( ! file_exists($path)){
-
-                $path = SIMPLE_PHOTO_ALBUM_PATH.'templates/'.$template.'.php';
-
-            }
-
-            $path = apply_filters( 'simple_photo_album_template',$path, $template );
-
-            include $path;
-
-        }
-
-
-
-
-    }
+			if ( $path && file_exists( $path ) ) {
+				include $path;
+			}
+		}
+	}
 
 }
 
 
- /*
- 	* @calls Simple_Photo_Album::autoload()
+/*
+	 * @calls Simple_Photo_Album::autoload()
 	* Autoload class files
  */
 
-spl_autoload_register( array( 'Simple_Photo_Album','autoload' ) );
+spl_autoload_register( array( 'Simple_Photo_Album', 'autoload' ) );
 
 
-  /*
- 	*@return Simple_Photo_Album instance 
+	/*
+	 *@return Simple_Photo_Album instance
  */
 
-if( ! function_exists('simple_photo_album')){
+if ( ! function_exists( 'simple_photo_album' ) ) {
 
-    function simple_photo_album(){
+	/**
+	 * Access the plugin, e.g. simple_photo_album()->helper().
+	 *
+	 * @return Simple_Photo_Album
+	 */
+	function simple_photo_album() {
 
-        return Simple_Photo_Album::instance();
-
-    }
+		return Simple_Photo_Album::instance();
+	}
 
 }
 

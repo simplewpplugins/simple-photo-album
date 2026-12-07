@@ -1,35 +1,40 @@
-<div id="simpa-album-cover-metabox-container">
+<?php
+/**
+ * Album cover metabox.
+ *
+ * @package simpa
+ */
 
-    <div class="image-preview">
-        <?php 
-       $has_cover = false;
-       $button_text = __( 'Set Album Cover Photo', 'simple-photo-album' );
-       $alt_button_text = __( 'Change Album Cover Photo', 'simple-photo-album' );
-       global $post;
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- variables are local to Simple_Photo_Album::get_template_part().
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-        if( simple_photo_album()->helper()->has_album_cover( $post ) ){
+$cover_id = simple_photo_album()->helper()->has_album_cover( $post ) ? simple_photo_album()->helper()->get_album_cover_id( $post ) : 0;
+$image    = $cover_id ? wp_get_attachment_image_src( $cover_id, 'medium' ) : false;
+if ( ! $image ) {
+	$cover_id = 0;
+}
+?>
+<div id="simpa-album-cover-metabox-container" class="<?php echo $cover_id ? 'has-cover' : 'no-cover'; ?>">
 
-            $has_cover = true;
+	<a href="#" class="image-preview simpa-cover-preview" id="simpa-album-cover-preview" data-uploader-title="<?php esc_attr_e( 'Select Album Cover Photo', 'simple-photo-album' ); ?>" data-uploader-button-text="<?php esc_attr_e( 'Use as cover', 'simple-photo-album' ); ?>">
+		<?php if ( $image ) : ?>
+			<img src="<?php echo esc_url( $image[0] ); ?>" alt=""/>
+		<?php endif; ?>
+		<span class="simpa-cover-placeholder">
+			<span class="dashicons dashicons-format-image" aria-hidden="true"></span>
+			<?php esc_html_e( 'Set album cover', 'simple-photo-album' ); ?>
+		</span>
+	</a>
 
-            $alt_button_text = __( 'Set Album Cover Photo', 'simple-photo-album' );
+	<p class="simpa-cover-actions">
+		<a href="#" id="simpa-album-cover-trigger" class="button" data-uploader-title="<?php esc_attr_e( 'Select Album Cover Photo', 'simple-photo-album' ); ?>" data-uploader-button-text="<?php esc_attr_e( 'Use as cover', 'simple-photo-album' ); ?>" data-set-text="<?php esc_attr_e( 'Set Album Cover Photo', 'simple-photo-album' ); ?>" data-change-text="<?php esc_attr_e( 'Change Album Cover Photo', 'simple-photo-album' ); ?>"><?php echo $cover_id ? esc_html__( 'Change Album Cover Photo', 'simple-photo-album' ) : esc_html__( 'Set Album Cover Photo', 'simple-photo-album' ); ?></a>
+		<a href="#" id="simpa-album-cover-remove" class="simpa-link-delete"><?php esc_html_e( 'Remove', 'simple-photo-album' ); ?></a>
+	</p>
 
-            $button_text = __( 'Change Album Cover Photo', 'simple-photo-album' );
+	<p class="description"><?php esc_html_e( 'Optional. If no cover is set, the first photo of the album is used.', 'simple-photo-album' ); ?></p>
 
-
-             if( $cover_id = simple_photo_album()->helper()->get_album_cover_id( $post ) ){
-
-              $image =  wp_get_attachment_image_src( $cover_id,'simpa_album_cover' );
-
-              echo '<img src="'.esc_url( $image[0] ).'" width="100%"/>';
-
-             }
-       }
-
-        ?>
-    </div>
-
-    <p><a uploader-title="<?php _e( 'Select Album Cover Photo', 'simple-photo-album' ); ?>" uploader-button-text="<?php _e( 'Select', 'simple-photo-album' ); ?>" href="#" id="simpa-album-cover-trigger" data-title="<?php echo esc_attr( $alt_button_text ); ?>"><?php echo esc_html( $button_text ); ?></a></p>
-
-    <input type="hidden" id="_album_cover" name="_album_cover" value="<?php if( $has_cover ){ echo absint( simple_photo_album()->helper()->get_album_cover_id( $post ) ); } ?>">
+	<input type="hidden" id="_album_cover" name="_album_cover" value="<?php echo $cover_id ? absint( $cover_id ) : ''; ?>">
 
 </div>
